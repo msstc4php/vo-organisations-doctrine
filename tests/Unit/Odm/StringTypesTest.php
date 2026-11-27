@@ -37,6 +37,7 @@ use MSSTC4PHP\ValueObject\Organisations\Doctrine\Tests\Support\Samples;
 use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProviderExternal;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(AuAbnType::class)]
@@ -61,7 +62,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(RuLegalEntityInnType::class)]
 #[CoversClass(RuKppType::class)]
 #[CoversClass(UsEinType::class)]
-#[CoversClass(TypeRegistrar::class)]
+#[UsesClass(TypeRegistrar::class)]
 final class StringTypesTest extends TestCase
 {
     #[Override]

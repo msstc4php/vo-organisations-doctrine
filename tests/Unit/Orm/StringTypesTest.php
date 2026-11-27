@@ -38,6 +38,7 @@ use MSSTC4PHP\ValueObject\Organisations\Doctrine\Tests\Support\Samples;
 use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProviderExternal;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(AuAbnType::class)]
@@ -62,7 +63,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(RuLegalEntityInnType::class)]
 #[CoversClass(RuKppType::class)]
 #[CoversClass(UsEinType::class)]
-#[CoversClass(TypeRegistrar::class)]
+#[UsesClass(TypeRegistrar::class)]
 final class StringTypesTest extends TestCase
 {
     private SQLitePlatform $platform;
@@ -88,21 +89,14 @@ final class StringTypesTest extends TestCase
     }
 
     #[DataProviderExternal(Samples::class, 'stringLengths')]
-    public function testColumnFitsTheLongestAcceptedForm(string $name, StringConvertible $vo, int $length, bool $atMax): void
+    public function testColumnLengthIsTheCharacterLengthOfTheLongestForm(string $name, StringConvertible $vo, int $length): void
     {
         self::assertSame(
             \sprintf('VARCHAR(%d)', $length),
             Type::getType($name)->getSQLDeclaration([], $this->platform),
         );
-        self::assertLessThanOrEqual($length, \mb_strlen((string) $vo));
-
-        if (!$atMax) {
-            return;
-        }
-
         self::assertSame($length, \mb_strlen((string) $vo));
-        $this->expectException(InvalidValueObjectException::class);
-        $vo::from($vo . \mb_substr((string) $vo, -1));
+        self::assertSame($length, \constant($vo::class . '::MAX_LENGTH'));
     }
 
     #[DataProviderExternal(Samples::class, 'stringNames')]

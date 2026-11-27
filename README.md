@@ -67,7 +67,7 @@ On write a type accepts only its own value-object class; a plain string or anoth
 | `org_fr_siren` | `FR\Siren` | 9 | `Siren::MAX_LENGTH`, 9 digits |
 | `org_fr_siret` | `FR\Siret` | 14 | `Siret::MAX_LENGTH`, 14 digits |
 | `org_gb_company_number` | `GB\CompanyNumber` | 8 | `CompanyNumber::MAX_LENGTH`, 8 characters |
-| `org_gb_vat_number` | `GB\VatNumber` | 12 | `VatNumber::MAX_LENGTH`, 9 or 12 digits |
+| `org_gb_vat_number` | `GB\VatNumber` | 12 | `VatNumber::MAX_LENGTH`, 9 or 12 digits, or `GD`/`HA` and 3 digits |
 | `org_in_gstin` | `IN\Gstin` | 15 | `Gstin::MAX_LENGTH`, 15 characters |
 | `org_it_partita_iva` | `IT\PartitaIva` | 11 | `PartitaIva::MAX_LENGTH`, 11 digits |
 | `org_jp_corporate_number` | `JP\CorporateNumber` | 13 | `CorporateNumber::MAX_LENGTH`, 13 digits |
