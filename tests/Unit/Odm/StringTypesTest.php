@@ -34,6 +34,7 @@ use MSSTC4PHP\ValueObject\Organisations\Doctrine\Odm\RuOgrnType;
 use MSSTC4PHP\ValueObject\Organisations\Doctrine\Odm\TypeRegistrar;
 use MSSTC4PHP\ValueObject\Organisations\Doctrine\Odm\UsEinType;
 use MSSTC4PHP\ValueObject\Organisations\Doctrine\Tests\Support\Samples;
+use MSSTC4PHP\ValueObject\Organisations\Exception\InvalidOrganisationIdentifierException;
 use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProviderExternal;
@@ -100,6 +101,7 @@ final class StringTypesTest extends TestCase
             Type::getType($name)->convertToPHPValue($invalid);
             self::fail('An invalid stored value was accepted.');
         } catch (InvalidValueObjectException $exception) {
+            self::assertInstanceOf(InvalidOrganisationIdentifierException::class, $exception);
             self::assertStringNotContainsString($invalid, $exception->getMessage());
         }
     }

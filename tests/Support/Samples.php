@@ -49,6 +49,7 @@ final class Samples
         yield 'fr siren' => ['org_fr_siren', Siren::from('732829320'), 9, self::BAD_STORED];
         yield 'fr siret' => ['org_fr_siret', Siret::from('73282932000074'), 14, self::BAD_STORED];
         yield 'gb company_number' => ['org_gb_company_number', CompanyNumber::from('00445790'), 8, self::BAD_STORED];
+        yield 'gb company_number letter-led' => ['org_gb_company_number', CompanyNumber::from('SC123456'), 8, self::BAD_STORED];
         yield 'gb vat_number' => ['org_gb_vat_number', GbVatNumber::from('123456789001'), 12, self::BAD_STORED];
         yield 'in gstin' => ['org_in_gstin', Gstin::from('27AAPFU0939F1ZV'), 15, self::BAD_STORED];
         yield 'it partita_iva' => ['org_it_partita_iva', PartitaIva::from('00743110157'), 11, self::BAD_STORED];

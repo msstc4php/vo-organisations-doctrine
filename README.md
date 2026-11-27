@@ -46,7 +46,7 @@ Every name is `org_<cc>_<snake_name>`; the type classes are flat and country-pre
 being the class's public `MAX_LENGTH` (characters). The ODM field is a BSON string without a length.
 
 The canonical unformatted value is stored (`12.abc.345/01de-35` is stored as `12ABC34501DE35`); there are no codecs.
-Identifiers are public register data, so nothing is masked.
+The full canonical value is stored; the value objects have no `masked()`.
 
 **Characters, not bytes.** `MX\LegalEntityRfc` may hold `Ñ`, two bytes in UTF-8. Oracle sizes `VARCHAR2(n)` in bytes by
 default and SQL Server `VARCHAR(n)` without a UTF-8 collation too, so a 12-character RFC with `Ñ` can overflow the

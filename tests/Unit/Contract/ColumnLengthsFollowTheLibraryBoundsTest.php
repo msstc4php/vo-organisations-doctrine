@@ -16,7 +16,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * Every ORM column follows the public `MAX_LENGTH` of its value object, the stored-value bound vo-organisations
- * freezes for 1.x: `VARCHAR(MAX_LENGTH)`.
+ * freezes from 1.0: `VARCHAR(MAX_LENGTH)`.
  */
 #[CoversNothing]
 final class ColumnLengthsFollowTheLibraryBoundsTest extends TestCase

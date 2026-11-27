@@ -23,6 +23,11 @@ repositories (`{"type": "path", "url": "../vo-base", "options": {"symlink": true
 - The ODM integration tests need MongoDB (`MONGODB_URI`, default `mongodb://127.0.0.1:27017`) and skip themselves
   otherwise.
 
+## Release order
+
+Push and tag `vo-organisations` `v0.1.0` first. This bridge requires `^0.1` at stable minimum-stability, so CI resolves
+only after that tag exists; pushing the bridge earlier fails every job at `composer update`.
+
 ## Standard
 
 Tool configuration is byte-identical to the `php84` templates of `msstc4symfony/bundle-standard`; CI's `templates` job
