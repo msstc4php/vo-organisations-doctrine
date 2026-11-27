@@ -6,7 +6,7 @@ Guidance for Claude Code in this repository. Deep references live under `.claude
 
 `msstc4php/vo-organisations-doctrine`: Doctrine ORM and MongoDB ODM types for `msstc4php/vo-organisations` (company, tax
 and business registration numbers). Built on the abstract types of `msstc4php/vo-base-doctrine`. PHP >= 8.4. No Symfony
-dependency; `Orm` and `Odm` never see each other (`deptrac.yaml`). Not released yet (0.1.0 in progress).
+dependency; `Orm` and `Odm` never see each other (`deptrac.yaml`). Not released yet (0.1.0, types done).
 
 ## Common commands
 

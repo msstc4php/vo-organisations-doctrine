@@ -7,11 +7,13 @@ namespace MSSTC4PHP\ValueObject\Organisations\Doctrine\Tests\Unit\Orm;
 use Doctrine\DBAL\Types\Type;
 use MSSTC4PHP\ValueObject\Organisations\Doctrine\Orm\TypeRegistrar;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(TypeRegistrar::class)]
 final class TypeRegistrarTest extends TestCase
 {
+    #[RunInSeparateProcess]
     public function testRegistersEveryTypeAndIsIdempotent(): void
     {
         TypeRegistrar::registerAll();
@@ -22,13 +24,14 @@ final class TypeRegistrarTest extends TestCase
             self::assertInstanceOf($class, Type::getType($name));
         }
 
+        self::assertCount(22, TypeRegistrar::types());
         self::assertCount(0, \array_diff_key(TypeRegistrar::types(), Type::getTypesMap()));
     }
 
     public function testNamesFollowThePrefixConvention(): void
     {
         foreach (\array_keys(TypeRegistrar::types()) as $name) {
-            self::assertMatchesRegularExpression('/^org_[a-z0-9]+(?:_[a-z0-9]+)*$/', $name);
+            self::assertMatchesRegularExpression('/^org_[a-z]{2}_[a-z0-9]+(?:_[a-z0-9]+)*$/', $name);
         }
 
         self::assertContainsOnlyString(\array_keys(TypeRegistrar::types()));

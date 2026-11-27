@@ -15,7 +15,30 @@ final class TypeRegistrar
     /**
      * @var array<non-empty-string, class-string<Type>>
      */
-    private const array TYPES = [];
+    private const array TYPES = [
+        AuAbnType::NAME => AuAbnType::class,
+        AuAcnType::NAME => AuAcnType::class,
+        BrCnpjType::NAME => BrCnpjType::class,
+        ChUidType::NAME => ChUidType::class,
+        CnUnifiedSocialCreditCodeType::NAME => CnUnifiedSocialCreditCodeType::class,
+        EuVatNumberType::NAME => EuVatNumberType::class,
+        FrSirenType::NAME => FrSirenType::class,
+        FrSiretType::NAME => FrSiretType::class,
+        GbCompanyNumberType::NAME => GbCompanyNumberType::class,
+        GbVatNumberType::NAME => GbVatNumberType::class,
+        InGstinType::NAME => InGstinType::class,
+        ItPartitaIvaType::NAME => ItPartitaIvaType::class,
+        JpCorporateNumberType::NAME => JpCorporateNumberType::class,
+        JpQualifiedInvoiceIssuerNumberType::NAME => JpQualifiedInvoiceIssuerNumberType::class,
+        MxLegalEntityRfcType::NAME => MxLegalEntityRfcType::class,
+        PlNipType::NAME => PlNipType::class,
+        PlRegonType::NAME => PlRegonType::class,
+        RuOgrnType::NAME => RuOgrnType::class,
+        RuOgrnipType::NAME => RuOgrnipType::class,
+        RuLegalEntityInnType::NAME => RuLegalEntityInnType::class,
+        RuKppType::NAME => RuKppType::class,
+        UsEinType::NAME => UsEinType::class,
+    ];
 
     public static function registerAll(): void
     {
