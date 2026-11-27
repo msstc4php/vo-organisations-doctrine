@@ -1,0 +1,91 @@
+{
+    "name": "msstc4php/vo-organisations-doctrine",
+    "description": "Doctrine ORM and MongoDB ODM types for msstc4php/vo-organisations. (CI profile: CI-only tools)",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "value-object",
+        "organisation",
+        "company-number",
+        "vat",
+        "tax-id",
+        "doctrine",
+        "dbal",
+        "orm",
+        "mongodb-odm",
+        "bridge",
+        "ddd"
+    ],
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/msstc4php/vo-base"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/msstc4php/vo-base-doctrine"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/msstc4php/vo-organisations"
+        }
+    ],
+    "require": {
+        "php": ">=8.4",
+        "msstc4php/vo-base-doctrine": "^1.3",
+        "msstc4php/vo-organisations": "^0.1"
+    },
+    "require-dev": {
+        "deptrac/deptrac": "^4.6",
+        "doctrine/dbal": "^4.4",
+        "doctrine/mongodb-odm": "^2.9",
+        "doctrine/orm": "^3.3",
+        "friendsofphp/php-cs-fixer": "^3.76",
+        "infection/infection": "^0.32",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-doctrine": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": ">=11.0",
+        "rector/rector": "^2.1",
+        "roave/backward-compatibility-check": "^8.20",
+        "roave/security-advisories": "dev-latest"
+    },
+    "autoload": {
+        "psr-4": {
+            "MSSTC4PHP\\ValueObject\\Organisations\\Doctrine\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MSSTC4PHP\\ValueObject\\Organisations\\Doctrine\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "phpstan/extension-installer": true,
+            "infection/extension-installer": true
+        },
+        "sort-packages": true
+    },
+    "authors": [
+        {
+            "name": "Maxim Shamaev",
+            "email": "maxim.shamaev@gmail.com"
+        }
+    ],
+    "extra": {
+        "bundle-standard": {
+            "kind": "library",
+            "runtime": "php84"
+        }
+    },
+    "suggest": {
+        "doctrine/dbal": "To persist the organisation value objects as Doctrine ORM column types.",
+        "doctrine/orm": "To map the organisation value objects with Doctrine ORM.",
+        "doctrine/mongodb-odm": "To persist the organisation value objects with Doctrine MongoDB ODM."
+    }
+}
