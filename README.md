@@ -10,20 +10,8 @@ factories (`AU\BusinessIdentifierFactory`, `RU\RegistrationNumberFactory`) are n
 
 ## Install
 
-Not on Packagist yet; register the GitHub repositories:
-
-```json
-{
-    "repositories": [
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-base" },
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-base-doctrine" },
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-organisations" },
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-organisations-doctrine" }
-    ],
-    "require": {
-        "msstc4php/vo-organisations-doctrine": "^0.1"
-    }
-}
+```bash
+composer require msstc4php/vo-organisations-doctrine:^0.1
 ```
 
 Runtime requirements: `msstc4php/vo-organisations ^0.1`, `msstc4php/vo-base-doctrine ^1.3`; `doctrine/dbal` (ORM) or

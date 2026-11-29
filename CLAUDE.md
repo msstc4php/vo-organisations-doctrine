@@ -13,7 +13,7 @@ dependency; `Orm` and `Odm` never see each other (`deptrac.yaml`). Not released 
 Local install against the sibling checkouts (`../vo-base`, `../vo-base-doctrine`, `../vo-organisations`):
 `COMPOSER=composer-local.json composer update --ignore-platform-req=php`. In CI the install is `composer-ci.json`.
 
-`composer-local.json` is gitignored. Create it from `composer-ci.json`: replace the three VCS repositories with path
+`composer-local.json` is gitignored. Create it from `composer-ci.json`: copy the file and add a `repositories` array with path
 repositories (`{"type": "path", "url": "../vo-base", "options": {"symlink": true}}`, same for `../vo-base-doctrine` and
 `../vo-organisations`) and require `msstc4php/vo-base-doctrine` as `dev-main as 1.3.0`, `msstc4php/vo-base` as
 `dev-main as 1.4.0` and `msstc4php/vo-organisations` as `dev-main as 0.1.0`.
