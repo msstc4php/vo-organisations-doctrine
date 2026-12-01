@@ -7,8 +7,9 @@ namespace MSSTC4PHP\ValueObject\Organisations\Doctrine\Odm;
 use Doctrine\ODM\MongoDB\Types\Type;
 
 /**
- * Registers every organisation value-object type. Call once at bootstrap for bare Doctrine; under Symfony map {@see types()}
- * under the top-level `doctrine_mongodb.types` instead. Registration is idempotent, so it is safe in long-running workers.
+ * Registers every organisation value-object type. Call once at bootstrap for bare Doctrine; under Symfony map {@see
+ * types()} under the top-level `doctrine_mongodb.types` instead. Registration is idempotent, so it is safe in
+ * long-running workers.
  */
 final class TypeRegistrar
 {
